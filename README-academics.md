@@ -72,6 +72,8 @@ Then open http://127.0.0.1:4747. The demo comes with two journals, sample pdfs (
 
 ### Install the desktop app
 
+Check out the [releases page](https://github.com/bs-sensei/academese/releases) to download what you need. If you have issues, or trust issues with running precompiled software, feel free to follow the next instructions to build it from source.
+
 From `desktop/`, run `npm install`, then `npm start` to try it or `npm run make` to build an installer for your system. The [desktop guide](desktop/README.md) covers building for Windows, macOS and Linux.
 
 ### Start a journal
