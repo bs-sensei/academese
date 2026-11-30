@@ -5,7 +5,9 @@
 #                               (check it, then press Publish).
 #   Run it by hand (Actions -> Release -> Run workflow)
 #                            -> the same builds, downloadable from the run
-#                               page as artifacts; no release.
+#                               page as artifacts; no release. To build only
+#                               some platforms, list them in the box, e.g.
+#                               "macos-arm64, macos-x64, windows-x64".
 #
 # The builds are not code-signed: Windows SmartScreen and macOS Gatekeeper
 # will warn on first launch. See desktop/README.md (Signing) to add it.
@@ -15,6 +17,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'Platforms to build (windows-x64, macos-arm64, macos-x64, linux-x64); empty builds all'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -32,20 +39,39 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  # Which platforms to build: all of them, or those listed when run by hand.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        env:
+          ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.platforms || '' }}
+        run: |
+          node -e '
+            const all = [
+              { os: "windows-latest", label: "windows-x64" },
+              { os: "macos-latest", label: "macos-arm64" },
+              { os: "macos-15-intel", label: "macos-x64" },
+              { os: "ubuntu-latest", label: "linux-x64" }
+            ]
+            const want = (process.env.ONLY || "").split(/[\s,]+/).filter(Boolean)
+            const unknown = want.filter((w) => !all.some((p) => p.label === w))
+            if (unknown.length) {
+              console.error(`Unknown platform: ${unknown.join(", ")}. Use any of: ${all.map((p) => p.label).join(", ")}`)
+              process.exit(1)
+            }
+            const pick = want.length ? all.filter((p) => want.includes(p.label)) : all
+            console.log("Building: " + pick.map((p) => p.label).join(", "))
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "matrix=" + JSON.stringify({ include: pick }) + "\n")
+          '
+
   build:
-    needs: test
+    needs: [test, plan]
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            label: windows-x64
-          - os: macos-latest
-            label: macos-arm64
-          - os: macos-15-intel
-            label: macos-x64
-          - os: ubuntu-latest
-            label: linux-x64
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -74,6 +100,19 @@ jobs:
         run: |
           npm ci --ignore-scripts
           node node_modules/electron/install.js
+
+      # A few installer makers set themselves up with install scripts, which
+      # --ignore-scripts skipped. Run just theirs:
+      #   macOS:   the DMG maker's native modules (macos-alias, fs-xattr)
+      #   Windows: Squirrel's 7z.exe (electron-winstaller picks the right one)
+      - name: Set up the installer makers
+        if: runner.os == 'macOS'
+        working-directory: desktop
+        run: npm rebuild macos-alias fs-xattr
+      - name: Set up the installer makers
+        if: runner.os == 'Windows'
+        working-directory: desktop
+        run: npm rebuild electron-winstaller
 
       # premake copies ../lib and ../ui into the app first (scripts/sync-shared.js).
       - name: Build installers
