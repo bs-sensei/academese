@@ -1,4 +1,6 @@
-# Academese
+<div align="center">
+  <img src="./ui/academese.png" alt="Academese" width="600" />
+</div>
 
 **Peer-to-peer journal software.** Run a peer-reviewed journal, or share your own work, from the computers your readers. There's no publisher in the middle, no server to rent, and no website to build, and you can manage and subscribe to other journals all in one spot.
 
