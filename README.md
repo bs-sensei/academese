@@ -1,4 +1,6 @@
-# Academese
+<div align="center">
+  <img src="./ui/academese.png" alt="Academese" width="600" />
+</div>
 
 A peer-to-peer platform based on Pear designed to revolutionize how academic journals host documents to reduce the cost of open-access. Disclaimer: This is currently in ALPHA and is almost entirely slop. I'm not normally a web-developer, so this is a proof of concept I hope I can get some good collaborators to work with to make this idea shine. PRs welcome. Rewrites in not node.js are always welcome lmao. Note, a good chunk of this readme is AI-generated, but once I start testing this more and getting more PRs, I'll clean it up.
 
