@@ -1,0 +1,35 @@
+{
+  "name": "manual-reviews",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Comments and ratings for a curated Hyperdrive, via an Autobase with a gated apply function",
+  "type": "module",
+  "bin": {
+    "manual-reviews": "./cli.js",
+    "manual-reviews-web": "./web.js"
+  },
+  "scripts": {
+    "start": "node web.js",
+    "demo": "node web.js --demo",
+    "cli": "node cli.js",
+    "seed": "node seed.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:unit": "node --test test/protocol.test.js test/server.test.js",
+    "postinstall": "node scripts/vendor-openpgp.js",
+    "demo:site": "node scripts/demo-site.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "autobase": "^7.28.2",
+    "b4a": "^1.6.7",
+    "corestore": "^7.16.1",
+    "hyperbee": "^2.27.3",
+    "hypercore-crypto": "^3.4.0",
+    "hyperdrive": "^13.3.4",
+    "hyperswarm": "^4.8.4",
+    "openpgp": "^6.1.0",
+    "sodium-universal": "^5.0.1"
+  }
+}

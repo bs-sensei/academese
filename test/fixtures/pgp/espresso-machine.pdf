@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 514 >>
+stream
+0.567 0.371 0.273 rg 0 640 612 152 re f
+1 1 1 rg BT /F2 30 Tf 48 724 Td (Espresso machine, single boiler) Tj ET
+BT /F1 15 Tf 48 692 Td (Service manual) Tj ET
+0.567 0.371 0.273 RG 2.5 w 236 230 140 290 re S 256 250 100 140 re S 286 410 40 40 re S 306 450 m 306 500 l S 266 520 80 0 re S
+0.25 0.27 0.3 rg BT /F1 10 Tf 48 120 Td (Read all safety instructions before installation or use.) Tj ET
+BT /F1 10 Tf 48 104 Td (Revision 2025. Keep this manual with the appliance.) Tj ET
+0.8 0.82 0.8 RG 1 w 48 140 m 564 140 l S
+endstream
+endobj
+6 0 obj
+<< /Length 468 >>
+stream
+0.13 0.16 0.18 rg BT /F2 20 Tf 72 700 Td (Contents) Tj ET
+BT /F1 12 Tf 72 678 Td () Tj ET
+BT /F1 12 Tf 72 656 Td (1  Safety) Tj ET
+BT /F1 12 Tf 72 634 Td (2  Parts and features) Tj ET
+BT /F1 12 Tf 72 612 Td (3  Installation) Tj ET
+BT /F1 12 Tf 72 590 Td (4  Operation) Tj ET
+BT /F1 12 Tf 72 568 Td (5  Care and cleaning) Tj ET
+BT /F1 12 Tf 72 546 Td (6  Troubleshooting) Tj ET
+BT /F1 12 Tf 72 524 Td (7  Specifications) Tj ET
+BT /F1 12 Tf 72 502 Td (8  Warranty) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000393 00000 n 
+0000000958 00000 n 
+0000001477 00000 n 
+0000001547 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+1622
+%%EOF

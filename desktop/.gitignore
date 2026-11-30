@@ -1,0 +1,5 @@
+node_modules/
+out/
+# copied from ../lib and ../ui by scripts/sync-shared.js
+lib/
+renderer/

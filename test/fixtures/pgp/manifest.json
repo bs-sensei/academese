@@ -1,0 +1,99 @@
+{
+  "about": "Real OpenPGP keys and detached signatures made with GnuPG 2.4.4. See README.md. Expected results were confirmed with `gpg --verify`.",
+  "files": {
+    "dishwasher": "dishwasher-dw450.pdf",
+    "espresso": "espresso-machine.pdf"
+  },
+  "keys": {
+    "priya": {
+      "file": "priya.pub.asc",
+      "binary": "priya.pub.gpg",
+      "fingerprint": "C0416C1B111B0DFC7A0195779AF5816ACEF6715F",
+      "name": "Priya Patel",
+      "email": "priya@example.org",
+      "claims": [
+        "https://fosstodon.org/@priya",
+        "dns:priya.example.org?type=TXT"
+      ]
+    },
+    "marcus": {
+      "file": "marcus.pub.asc",
+      "fingerprint": "8DAD1C71EA53CFC658FBB04EDDED893ACCA90C13",
+      "signingSubkey": "A32887D0D837FCF9B57437FAF0E8733200B868BD",
+      "name": "Marcus Hale",
+      "email": "marcus@example.net",
+      "claims": []
+    },
+    "dana": {
+      "file": "dana.pub.asc",
+      "fingerprint": "2ED9A05F8E259CF01D91BA577CC8B0DC0F0D6314",
+      "name": "Dana Whitfield",
+      "email": "dana@example.com",
+      "revoked": true,
+      "claims": []
+    },
+    "olaf": {
+      "file": "olaf.pub.asc",
+      "fingerprint": "82C8C8EFB3D675D8BA2711A2A0FD3FF76E27D06F",
+      "name": "Olaf Berg",
+      "email": "olaf@example.com",
+      "expiredNow": true,
+      "claims": []
+    }
+  },
+  "signatures": [
+    {
+      "file": "priya.dishwasher.asc",
+      "over": "dishwasher",
+      "key": "priya",
+      "expect": "valid"
+    },
+    {
+      "file": "marcus.dishwasher.sig",
+      "over": "dishwasher",
+      "key": "marcus",
+      "expect": "valid",
+      "binary": true,
+      "issuer": "A32887D0D837FCF9B57437FAF0E8733200B868BD"
+    },
+    {
+      "file": "marcus.dishwasher.asc",
+      "over": "dishwasher",
+      "key": "marcus",
+      "expect": "valid",
+      "issuer": "A32887D0D837FCF9B57437FAF0E8733200B868BD"
+    },
+    {
+      "file": "dana.dishwasher.asc",
+      "over": "dishwasher",
+      "key": "dana",
+      "expect": "revoked"
+    },
+    {
+      "file": "olaf.dishwasher.asc",
+      "over": "dishwasher",
+      "key": "olaf",
+      "expect": "valid",
+      "expiredNow": true,
+      "signedAt": "2024-01-15T12:00:00Z"
+    },
+    {
+      "file": "priya.wrong-file.asc",
+      "over": "dishwasher",
+      "key": "priya",
+      "expect": "bad"
+    },
+    {
+      "file": "marcus.espresso.asc",
+      "over": "espresso",
+      "key": "marcus",
+      "expect": "valid"
+    },
+    {
+      "file": "priya.dishwasher.asc",
+      "over": "dishwasher",
+      "key": "marcus",
+      "expect": "wrong-key"
+    }
+  ]
+}

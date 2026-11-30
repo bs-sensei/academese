@@ -1,0 +1,125 @@
+# Builds the desktop app for Windows, macOS (Apple silicon and Intel) and Linux.
+#
+#   Push a tag like v0.2.0   -> tests, builds on every platform, and a draft
+#                               GitHub release with the installers attached
+#                               (check it, then press Publish).
+#   Run it by hand (Actions -> Release -> Run workflow)
+#                            -> the same builds, downloadable from the run
+#                               page as artifacts; no release.
+#
+# The builds are not code-signed: Windows SmartScreen and macOS Gatekeeper
+# will warn on first launch. See desktop/README.md (Signing) to add it.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: windows-x64
+          - os: macos-latest
+            label: macos-arm64
+          - os: macos-15-intel
+            label: macos-x64
+          - os: ubuntu-latest
+            label: linux-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Linux packaging tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fakeroot dpkg
+
+      # The release's version comes from the tag (v0.2.0 -> 0.2.0).
+      - name: Set the version from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: desktop
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#v}"
+
+      # As `npm run install:all` does: no install scripts, then Electron's own download.
+      - name: Install
+        working-directory: desktop
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/electron/install.js
+
+      # premake copies ../lib and ../ui into the app first (scripts/sync-shared.js).
+      - name: Build installers
+        working-directory: desktop
+        run: npm run make
+
+      # One folder of plainly named files. Both Macs make "Academese.dmg", so
+      # name them by architecture; Squirrel's update files aren't needed (Pear updates the app).
+      - name: Collect
+        run: |
+          mkdir -p dist
+          find desktop/out/make -type f \( -name '*.exe' -o -name '*.dmg' -o -name '*.zip' -o -name '*.deb' \) -print0 |
+            while IFS= read -r -d '' f; do
+              name=$(basename "$f")
+              case "$name" in
+                *.dmg) name="${name%.dmg}-${{ matrix.label }}.dmg" ;;
+                *.exe) name="${name%.exe}-${{ matrix.label }}.exe" ;;
+              esac
+              cp "$f" "dist/$name"
+            done
+          ls -la dist
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: academese-${{ matrix.label }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Draft a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la dist
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft \
+            --title "Academese ${GITHUB_REF_NAME#v}" \
+            --generate-notes
